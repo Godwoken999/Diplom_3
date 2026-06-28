@@ -1,5 +1,4 @@
 import allure
-from selenium.webdriver.support.wait import WebDriverWait
 
 from locators.feed_page_locators import FeedPageLocators
 from locators.main_page_locators import MainPageLocators
@@ -31,18 +30,18 @@ class FeedPage(BasePage):
         return int(counter.replace(' ', ''))
 
     def wait_total_orders_count_increased(self, counter_before):
-        WebDriverWait(self.driver, self.WAIT_TIME).until(
-            lambda driver: self.get_total_orders_count() > counter_before
+        self.wait_until(
+            lambda _: self.get_total_orders_count() > counter_before
         )
 
     def wait_today_orders_count_increased(self, counter_before):
-        WebDriverWait(self.driver, self.WAIT_TIME).until(
-            lambda driver: self.get_today_orders_count() > counter_before
+        self.wait_until(
+            lambda _: self.get_today_orders_count() > counter_before
         )
 
     def wait_order_in_work(self, order_number):
-        WebDriverWait(self.driver, self.WAIT_TIME).until(
-            lambda driver: self.is_order_in_work(order_number)
+        self.wait_until(
+            lambda _: self.is_order_in_work(order_number)
         )
 
     def is_order_in_work(self, order_number):

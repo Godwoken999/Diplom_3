@@ -18,6 +18,21 @@ class BasePage:
     def open_page(self, url):
         self.driver.get(url)
 
+    @allure.step('Обновить страницу')
+    def refresh_page(self):
+        self.driver.refresh()
+
+    @allure.step('Установить токены пользователя в localStorage')
+    def set_user_tokens_to_local_storage(self, access_token, refresh_token):
+        self.driver.execute_script(
+            'window.localStorage.setItem("accessToken", arguments[0]);',
+            access_token
+        )
+        self.driver.execute_script(
+            'window.localStorage.setItem("refreshToken", arguments[0]);',
+            refresh_token
+        )
+
     def find_element(self, locator):
         return WebDriverWait(self.driver, self.WAIT_TIME).until(
             expected_conditions.visibility_of_element_located(locator)
@@ -27,6 +42,9 @@ class BasePage:
         return WebDriverWait(self.driver, self.WAIT_TIME).until(
             expected_conditions.element_to_be_clickable(locator)
         )
+
+    def wait_until(self, condition):
+        return WebDriverWait(self.driver, self.WAIT_TIME).until(condition)
 
     def scroll_to_element(self, element):
         self.driver.execute_script(

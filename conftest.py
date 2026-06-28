@@ -7,6 +7,7 @@ from webdriver_manager.firefox import GeckoDriverManager
 
 from api_methods import UserMethods
 from helpers import generate_user_data, get_auth_headers
+from pages.base_page import BasePage
 from urls import Urls
 
 
@@ -48,16 +49,10 @@ def created_user():
 @pytest.fixture
 def authorized_driver(driver, created_user):
     _, access_token, refresh_token = created_user
+    base_page = BasePage(driver)
 
-    driver.get(Urls.BASE_URL)
-    driver.execute_script(
-        'window.localStorage.setItem("accessToken", arguments[0]);',
-        access_token
-    )
-    driver.execute_script(
-        'window.localStorage.setItem("refreshToken", arguments[0]);',
-        refresh_token
-    )
-    driver.refresh()
+    base_page.open_page(Urls.BASE_URL)
+    base_page.set_user_tokens_to_local_storage(access_token, refresh_token)
+    base_page.refresh_page()
 
     return driver

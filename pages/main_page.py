@@ -1,6 +1,5 @@
 import allure
 from selenium.common.exceptions import TimeoutException
-from selenium.webdriver.support.wait import WebDriverWait
 
 from data import Ingredients
 from locators.main_page_locators import MainPageLocators
@@ -42,8 +41,8 @@ class MainPage(BasePage):
             return 0
 
     def wait_ingredient_counter_more_than_zero(self, ingredient_name):
-        WebDriverWait(self.driver, self.WAIT_TIME).until(
-            lambda driver: self.get_ingredient_counter(ingredient_name) > 0
+        self.wait_until(
+            lambda _: self.get_ingredient_counter(ingredient_name) > 0
         )
 
     @allure.step('Добавить ингредиент в заказ')
@@ -70,8 +69,8 @@ class MainPage(BasePage):
         self.find_element(OrderModalLocators.ORDER_ACCEPTED_TEXT)
 
     def get_order_number_from_modal(self):
-        WebDriverWait(self.driver, self.WAIT_TIME).until(
-            lambda driver: self.get_text(OrderModalLocators.ORDER_NUMBER).isdigit()
+        self.wait_until(
+            lambda _: self.get_text(OrderModalLocators.ORDER_NUMBER).isdigit()
             and self.get_text(OrderModalLocators.ORDER_NUMBER) != '9999'
         )
 
